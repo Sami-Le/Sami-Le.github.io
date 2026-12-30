@@ -1,0 +1,29 @@
+/* L'entrée du site. Le lecteur s'allume au centre, dans le noir, puis va se ranger à droite ;
+   chaque disque qui tombe dans le bac fait apparaître le bouton de son projet.
+   Les classes sont posées sur <html> : entree (tout du long), allume (la lumière est mise), vite (on a cliqué ou défilé). */
+.entree.avec-lecteur :is(.onglets,main,.poste){pointer-events:none}
+@keyframes tole{0%{clip-path:inset(0 100% 0 0)}50%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes nom{0%,49.9%{color:transparent;text-shadow:none}}
+@keyframes decouvre{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0)}}
+@keyframes touche{0%{clip-path:inset(0 100% 0 0);background-position:0 0;color:var(--clair)}45%{clip-path:inset(0);background-position:0 0;color:var(--clair)}100%{clip-path:inset(0)}}
+.accueil h1 span{display:inline-block}.entree h1 span{position:relative}.entree h1 span::after{content:"";position:absolute;inset:0;background:var(--sombre);clip-path:inset(0 100% 0 0)}
+
+/* ---------- avec le lecteur en 3D ---------- */
+.entree.avec-lecteur body{transition:background-color .35s}.entree.avec-lecteur:not(.allume) body{--page:var(--nuit)}
+.entree.avec-lecteur main::before{transition:opacity .4s}.entree.avec-lecteur:not(.allume) main::before{opacity:0}
+.entree.avec-lecteur .onglets{transition:translate .45s cubic-bezier(.2,.8,.2,1)}.entree.avec-lecteur:not(.allume) .onglets{translate:0 -110%}
+.entree.avec-lecteur .poste{transition:translate .85s cubic-bezier(.55,0,.15,1),scale .85s cubic-bezier(.55,0,.15,1)}.entree .poste img{visibility:hidden}
+/* en attendant la 3D, une image du lecteur éteint, exactement à la même place */
+.entree.avec-lecteur .poste::before{content:"";position:absolute;inset:0;background:url(../images/accueil/lecteur-eteint.webp) center/contain no-repeat}.entree.avec-lecteur .poste.pret::before{opacity:0;transition:opacity .15s .3s}
+.entree.avec-lecteur:not(.allume) .poste{translate:calc((max(40px,50vw - 580px) + var(--col) + 14px)/-2) -15%;scale:1.16}
+.entree.avec-lecteur .accueil :is(h1,.phrase,.btn){visibility:hidden}
+.entree.avec-lecteur.allume .accueil h1{visibility:visible}.entree.avec-lecteur.allume h1 span{animation:nom .65s var(--r,.2s) both}.entree.avec-lecteur.allume h1 span::after{animation:tole .65s cubic-bezier(.6,0,.2,1) var(--r,.2s) both}.entree.avec-lecteur h1 span+span{--r:.3s}
+.entree.avec-lecteur.allume .accueil .phrase{visibility:visible;animation:decouvre .5s cubic-bezier(.4,0,.2,1) .55s both}
+.entree.avec-lecteur .accueil .btn.arrive{visibility:visible;animation:touche .45s cubic-bezier(.3,.7,.3,1) both}
+.entree.vite .poste{transition-duration:.3s!important}.entree.vite .accueil :is(h1 span,.phrase,.btn),.entree.vite .accueil h1 span::after{animation-duration:.25s!important;animation-delay:0s!important}
+
+/* ---------- téléphone, tablette : la même idée, plus courte, sans le noir ---------- */
+.entree:not(.avec-lecteur) h1 span{animation:nom .65s var(--r,.1s) both}.entree:not(.avec-lecteur) h1 span::after{animation:tole .65s cubic-bezier(.6,0,.2,1) var(--r,.1s) both}.entree:not(.avec-lecteur) h1 span+span{--r:.2s}
+.entree:not(.avec-lecteur) .accueil .phrase{animation:decouvre .5s cubic-bezier(.4,0,.2,1) .4s both}
+.entree:not(.avec-lecteur) .accueil .btn{animation:touche .45s cubic-bezier(.3,.7,.3,1) calc(.6s + var(--n,3)*.13s) both}
+.entree:not(.avec-lecteur) .projets li:nth-child(1){--n:0}.entree:not(.avec-lecteur) .projets li:nth-child(2){--n:1}.entree:not(.avec-lecteur) .projets li:nth-child(3){--n:2}

@@ -1,0 +1,41 @@
+/* Pages projet : s'ajoute à site.css */
+.tete{padding:104px 0 72px}.tete .cadre{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:36px 56px;align-items:center}
+.tete h1{font-size:clamp(34px,4.7vw,62px)}.contexte{margin:22px 0 28px;font-size:19px;max-width:38em}
+.tete dl{border:0;padding:12px 16px}.tete dl div{padding:4px 0;font-size:17px}.tete dd{white-space:normal}
+.logiciels{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 16px;border-top:1.5px solid var(--sombre)}.logiciels li{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:500}.logiciels img{width:26px;height:26px;object-fit:contain}
+.tete .titre{margin:0;font-size:17px;line-height:1.6;letter-spacing:.03em;text-transform:none;text-shadow:none}
+/* L'image a une marge transparente autour de la disquette : on la laisse déborder */
+.tete .disquette img{width:124%;max-width:none;margin:-12% -14%}
+.sommaire{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:10px}.sommaire .btn{width:100%}
+
+.mission{padding:88px 0;scroll-margin-top:-20px}.mission>.cadre{display:grid;grid-template-columns:330px minmax(0,1fr);gap:36px 64px;align-items:start}
+.mission h2{font-size:clamp(28px,3vw,38px);line-height:1.15;margin-bottom:22px}.texte p+p{margin-top:14px}.texte h3{font-weight:500;font-size:24px;line-height:1.25;margin-bottom:12px}
+@media(min-width:1101px){.mission:not(.pleine) .texte{position:sticky;top:112px}}
+/* Beaucoup d'images : le texte passe au-dessus et les images prennent toute la largeur */
+.pleine .texte,.pleine .vues{grid-column:1/-1}.pleine .texte{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0 64px}.pleine .texte p{max-width:40em;padding-top:5px}
+.texte+.vues+.texte{margin-top:44px}
+
+.vues{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:24px}.vues .large{grid-column:1/-1}.vues .deux-tiers{grid-column:span 2}
+.vue{display:flex;flex-direction:column;background:var(--clair);box-shadow:4px 4px 0 #12131530;color:var(--encre)}.nuit .vue{box-shadow:none}
+.vue a,.vue .film{flex:1;display:grid;place-items:center;padding:14px;position:relative;cursor:zoom-in}.vue a:focus-visible,.vue .film:focus-visible{outline-offset:-4px}
+.vue img,.vue video{width:100%;max-height:560px;object-fit:contain}.vue video{display:block;height:auto;max-height:none;background:#fff}.vue .plein{padding:0}
+.vue figcaption{display:flex;gap:11px;padding:10px 14px;font-size:16px;line-height:1.4;font-weight:500;background:linear-gradient(90deg,var(--sombre) 50%,var(--barre) 50%) 100% 0/201% 100%;transition:background-position .22s,color .22s}.vue figcaption::before{content:"";width:11px;height:11px;margin-top:6px;background:currentColor;flex:none}
+.vue:has(a:hover,a:focus-visible,.film:hover,.film:focus-visible) figcaption{background-position:0 0;color:var(--clair)}
+/* Vidéo : YouTube n'est chargé qu'après le clic */
+.film{padding:0!important;border:0;width:100%;aspect-ratio:16/9;background:#000;cursor:pointer!important}.film img{height:100%;max-height:none;object-fit:cover}.film span{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--clair);color:var(--encre);font:500 17px/1.3 'M PLUS 2',sans-serif}.film span::before{content:"";border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor}.film:hover span,.film:focus-visible span{background:var(--sombre);color:var(--clair)}.vue iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+
+/* Du storyboard au fichier de données */
+.flux{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}.flux li{position:relative;background:var(--clair);box-shadow:4px 4px 0 #12131530}.flux p{padding:20px 16px 24px;font-size:clamp(20px,2vw,26px);font-weight:500;line-height:1.25}.flux small{display:block;margin-top:10px;font-size:16px;font-weight:400;line-height:1.4}.flux li+li::before{content:"";position:absolute;right:100%;top:50%;width:44px;border-top:2px solid var(--sombre)}.flux li+li::after{content:"";position:absolute;right:calc(100% + 16px);top:calc(50% - 5px);width:12px;height:12px;background:var(--sombre);rotate:45deg}
+
+.autres h2{margin-bottom:32px}.autres ul{display:grid;grid-template-columns:1fr 1fr;gap:24px}.autres a{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;padding:14px 20px 14px 14px;text-decoration:none;color:var(--encre);background:linear-gradient(90deg,var(--sombre) 50%,var(--clair) 50%) 100% 0/201% 100%;box-shadow:4px 4px 0 #12131530;transition:background-position .22s,color .22s}.autres a:hover,.autres a:focus-visible{background-position:0 0;color:var(--clair)}.autres b{display:block;font-size:clamp(20px,2.2vw,28px);font-weight:500;line-height:1.2}
+
+/* Image en grand */
+.visionneuse{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:var(--nuit);color:var(--clair)}.visionneuse[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}html:has(.visionneuse[open]){overflow:hidden}
+.visionneuse .scene{display:grid;place-items:center;padding:24px;min-height:0;overflow:auto}.visionneuse .scene img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;background:#fff}
+.visionneuse .bas{display:flex;align-items:center;gap:10px;padding:12px 24px;background:var(--clair);color:var(--encre)}.visionneuse .bas p{flex:1;font-weight:500}.visionneuse .btn{--sombre:#1e2022}
+
+@media(max-width:1100px){.mission>.cadre,.pleine .texte{grid-template-columns:minmax(0,1fr);gap:28px}.pleine .texte{gap:0}.tete .cadre{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px 36px}}
+@media(max-width:860px){.tete{padding:84px 0 48px}.tete .cadre{grid-template-columns:minmax(0,1fr);gap:20px}.tete .disquette{width:62%;margin:0 auto}.tete h1{font-size:9.4vw;letter-spacing:.05em}.contexte{font-size:17px;margin:16px 0 22px}.tete dl div{font-size:16px}.sommaire{grid-template-columns:1fr;gap:6px;margin-top:8px}
+.mission{padding:60px 0}.vues{grid-template-columns:minmax(0,1fr);gap:18px}.vues.paires{grid-template-columns:1fr 1fr;gap:12px}.vues .deux-tiers{grid-column:auto}.vue a{padding:10px}.vue .plein{padding:0}.vue figcaption{font-size:15px;padding:9px 10px}
+.flux{grid-template-columns:1fr;gap:30px}.flux li+li::before{right:auto;left:50%;top:-30px;width:0;height:30px;border-top:0;border-left:2px solid var(--sombre)}.flux li+li::after{right:auto;left:calc(50% - 5px);top:-21px}
+.autres ul{grid-template-columns:1fr}.autres a{grid-template-columns:96px 1fr}.visionneuse .bas{flex-wrap:wrap;padding:10px 12px}.visionneuse .bas p{flex:1 0 100%;font-size:15px}.visionneuse .btn{flex:1;justify-content:center;padding:8px;font-size:15px}.visionneuse .btn::before{display:none}.visionneuse .scene{padding:12px}}

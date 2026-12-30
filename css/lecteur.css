@@ -1,0 +1,58 @@
+/* Le lecteur de disquettes : un seul objet reste à l'écran et tout le site passe par lui.
+   Se charge après site.css, projet.css et mouvement.css. Le menu, les barres et les boutons ne changent pas. */
+
+/* Le ton de la page suit le disque lu */
+body,[data-ton]{--page:var(--fond);--ombre-titre:#12131540;--trait:#12131545;background-color:var(--page);color:var(--encre)}
+body{transition:background-color .5s,color .3s}
+[data-ton=gris]{--page:#34373b}[data-ton=noir]{--page:var(--nuit)}
+[data-ton=gris],[data-ton=noir]{--ombre-titre:#eceeef2e;--trait:#eceeef66;color:#f8f9f9}
+[data-ton=gris] main .btn,.cadre [data-ton=gris] .btn{--barre:#54585d}[data-ton=noir] main .btn{--barre:#24272a}
+[data-ton=gris] main .btn,[data-ton=noir] main .btn{--sombre:#eceeef;color:#f8f9f9}[data-ton=gris] main .btn:is(:hover,:focus-visible),[data-ton=noir] main .btn:is(:hover,:focus-visible){color:var(--nuit)}
+[data-ton=gris] main :focus-visible,[data-ton=noir] main :focus-visible{outline-color:#ff9a7d}
+.onglets,.panneau,.vue,.flux li,.autres a{color:var(--encre)}
+h1,h2{text-shadow:.055em .055em 0 var(--ombre-titre)}.tete .titre{text-shadow:none}
+.liste{border-color:var(--trait);box-shadow:inset 4px 0 0 var(--page),inset 6px 0 0 var(--trait)}
+[data-ton=gris] main .flux li+li::before,[data-ton=noir] main .flux li+li::before{border-color:#a8acb0}[data-ton=gris] main .flux li+li::after,[data-ton=noir] main .flux li+li::after{background:#eceeef}
+/* Les motifs du fond s'effacent un peu autour du lecteur, pour qu'il reste net */
+.avec-lecteur main::before{mask-image:radial-gradient(ellipse 25vw 54vh at calc((max(40px,50vw - 580px) + var(--col) + 14px + 100vw)/2) 54%,#0000004d 45%,#000)}
+.parcours{background:var(--nuit)}.nuit{background:none;color:inherit}.nuit h2{text-shadow:.055em .055em 0 var(--ombre-titre)}
+#realisations{transition:background-color .5s,color .3s}
+
+/* Les trois projets, dès le premier écran */
+.projets{display:grid;gap:8px;margin:30px 0 26px}.projets .btn{display:flex;width:100%;min-height:54px}.projets b{font-weight:700;flex:1}.projets span{font-weight:400;text-align:right}
+main{transition:opacity .22s}main.part{opacity:0}
+.poste{display:none}h1:focus{outline:0}
+
+/* ---------- petit écran, tablette, sans 3D : une image du lecteur ---------- */
+html:not(.avec-lecteur) .accueil>.cadre:first-child{display:block}
+.lecteur-image{width:min(100%,460px);margin:22px auto 0}
+.tete .disquette img{width:100%;margin:0}
+.profil .portrait img{width:100%}
+@media(min-width:861px){html:not(.avec-lecteur) .accueil>.cadre:first-child{display:grid;grid-template-columns:minmax(0,1fr) 40%;grid-template-rows:repeat(4,auto);align-content:center;gap:0 48px}html:not(.avec-lecteur) .accueil .cadre>*{grid-column:1;justify-self:start}html:not(.avec-lecteur) .projets{justify-self:stretch!important}html:not(.avec-lecteur) .accueil .lecteur-image{grid-column:2;grid-row:1/5;margin:0;align-self:center}h1{font-size:clamp(44px,6.4vw,92px)}
+ html:not(.avec-lecteur) .apropos{grid-template-columns:310px minmax(0,1fr)}html:not(.avec-lecteur) .apropos .panneau:last-child{grid-column:1/-1}}
+@media(max-width:860px){.projets{margin:18px 0 20px}.projets .btn{flex-wrap:wrap;gap:0 12px;padding-block:9px}.projets b{flex:0 1 calc(100% - 25px)}.projets span{padding-left:25px;text-align:left}.lecteur-image{width:70%;margin-top:14px}.profil{max-width:290px}}
+
+/* ---------- ordinateur : le contenu à gauche, le lecteur à droite, partout ---------- */
+.avec-lecteur{--col:clamp(480px,44vw,700px);--bord:max(40px,calc(50% - 580px))}
+.avec-lecteur .cadre,.avec-lecteur .accueil>.cadre:first-child{display:block;max-width:none;margin:0;padding:0 0 0 var(--bord);width:calc(var(--bord) + var(--col))}
+.avec-lecteur .poste{display:block;position:fixed;z-index:5;inset:70px 0 0 calc(max(40px,50vw - 580px) + var(--col) + 14px);touch-action:pan-y}
+.poste img,.poste canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.poste canvas{opacity:0;transition:opacity .35s;user-select:none;-webkit-user-select:none}.poste.pret canvas{opacity:1}.poste.pret img{opacity:0;transition:opacity .2s .3s}
+.poste .bulle{z-index:3}.bulle.montree{opacity:1}
+.avec-lecteur .lecteur-image,.avec-lecteur .disquette{display:none}
+.avec-lecteur .profil{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.avec-lecteur .accueil>.cadre:first-child{flex:none}.avec-lecteur .accueil{justify-content:center;padding:84px 0 24px}.avec-lecteur h1{font-size:calc(var(--col)*.138)}.avec-lecteur .phrase{margin-top:26px;max-width:none;font-size:clamp(20px,1.7vw,25px)}
+.avec-lecteur h2{font-size:clamp(36px,4vw,56px)}
+.avec-lecteur .apropos,.avec-lecteur .contact{grid-template-columns:minmax(0,1fr);gap:40px}
+.avec-lecteur .frise>li{grid-template-columns:120px minmax(0,1fr);gap:4px 24px;padding-left:36px}.avec-lecteur .frise .logo{width:120px;height:80px;padding:8px}.avec-lecteur .frise .btn{grid-column:2;grid-row:auto;justify-self:start;margin-top:16px}
+.avec-lecteur .diplomes li{grid-template-columns:104px minmax(0,1fr);gap:0 24px;padding:20px 24px}.avec-lecteur .diplomes .logo{width:104px;height:66px;grid-row:1/4}.avec-lecteur .diplomes li>:not(.logo){grid-column:2;text-align:left}
+/* Réalisations : chaque fiche met son disque dans le lecteur en arrivant au milieu de l'écran */
+.avec-lecteur .disque{position:static;display:block;height:auto;margin:0;padding:max(24px,calc(50svh - 300px)) 0}.avec-lecteur .fiche{height:auto}.avec-lecteur .txt{min-height:400px}
+.avec-lecteur #realisations h2{margin-bottom:0}.avec-lecteur .disque:first-child{padding-top:44px}.avec-lecteur #realisations{padding-bottom:40px}
+/* Pages projet */
+.avec-lecteur .tete{min-height:100svh;padding:104px 0 40px;display:flex;align-items:center}.avec-lecteur .tete h1{font-size:calc(var(--col)*.092)}
+.avec-lecteur .sommaire{margin-top:22px}.avec-lecteur .sommaire .btn{padding:8px 10px 8px 12px;gap:10px;font-size:16px}
+.avec-lecteur .mission{padding:72px 0}.avec-lecteur .mission .texte{position:static}.avec-lecteur .mission .vues,.avec-lecteur .mission .flux{margin-top:28px}.avec-lecteur .pleine .texte{display:block}.avec-lecteur .pleine .texte p{padding:0}
+.avec-lecteur .vues{--n:2!important}.avec-lecteur .flux{gap:32px}.avec-lecteur .flux li+li::before{width:32px}.avec-lecteur .flux li+li::after{right:calc(100% + 10px)}.avec-lecteur .flux p{font-size:19px;padding:16px 14px 20px}.avec-lecteur .flux .titre{padding:8px 12px;gap:9px}
+.avec-lecteur .autres{padding-bottom:110px}.avec-lecteur .autres ul{grid-template-columns:minmax(0,1fr);gap:14px}.avec-lecteur .autres a{grid-template-columns:96px 1fr}
+.avec-lecteur footer{position:relative;z-index:6;background-color:var(--fond)}
+@media print{.poste{display:none!important}}

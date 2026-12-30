@@ -1,0 +1,26 @@
+/* Le geste du volet partagé par tout le site. S'ajoute à css/site.css.
+   Sans ce fichier et js/mouvement.js, les pages restent complètes, simplement sans mouvements. */
+.panneau,.logo{position:relative}
+/* La tôle glisse vers la gauche, comme le volet d'un disque, sans déborder du panneau */
+.tole{position:absolute;inset:0;z-index:1;overflow:clip;pointer-events:none}
+.tole::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--sombre),var(--sombre)) calc(100% - 26px) 50%/10px min(46%,110px) no-repeat,var(--barre)}
+.logo .tole::before{background-position:calc(100% - 12px) 50%,0 0;background-size:6px 46%,auto}
+@keyframes volet{to{translate:-101% 0}}
+.tole.ouvre::before{animation:volet .55s cubic-bezier(.3,.8,.3,1) var(--retard,0s) both}
+/* Fiche des réalisations : elle s'ouvre en même temps que le disque qui arrive devant */
+.v3d .fiche .tole::before{animation:none;translate:-101% 0}
+.v3d:not(.vu) .fiche .tole::before{translate:0 0}
+.v3d.vu .actif .fiche .tole::before{translate:0 0;animation:volet .5s cubic-bezier(.3,.8,.3,1) .3s both}
+.v3d .disque{transition:opacity .15s,visibility 0s .15s}.v3d .disque.actif{transition:opacity .15s .12s}
+/* Image du disque de devant, posée sur la 3D au moment de changer de page */
+.calque{position:absolute;max-width:none;pointer-events:none;visibility:hidden}.calque.pose{visibility:visible}.pile:not(.v3d) .calque{display:none}
+@media (prefers-reduced-motion:no-preference){
+ .tete .tole::before{animation:volet .5s cubic-bezier(.3,.8,.3,1) .3s both}
+ @view-transition{navigation:auto}
+ .onglets{view-transition-name:menu}
+}
+@media (prefers-reduced-motion:reduce){.tole{display:none}}
+@media print{.tole{display:none}}
+::view-transition-group(menu){z-index:2}
+::view-transition-group(disque){z-index:1;animation-duration:.6s;animation-timing-function:cubic-bezier(.35,.8,.25,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
